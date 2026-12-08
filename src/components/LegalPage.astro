@@ -38,7 +38,7 @@ const tableOfContentsLabel = locale === 'ms' ? 'Kandungan' : locale === 'en' ? '
         <span class="lang-switch" role="group" aria-label={c.localeSwitch.label}>
           {localeKeys.map((k, i) => (
             <>
-              <a class={`lang-link ${k === locale ? 'is-active' : ''}`} href={legalPagePath(k, kind)} hreflang={k === 'zh' ? 'zh-Hans' : k} aria-current={k === locale ? 'page' : undefined}>{k.toUpperCase()}</a>
+              <a class={`lang-link ${k === locale ? 'is-active' : ''}`} href={legalPagePath(k, kind)} hreflang={k === 'zh' ? 'zh-Hans' : k} lang={k === 'zh' ? 'zh-Hans' : k} aria-label={locales[k].label} aria-current={k === locale ? 'page' : undefined}>{k.toUpperCase()}</a>
               {i < localeKeys.length - 1 ? <span class="lang-sep" aria-hidden="true">/</span> : null}
             </>
           ))}

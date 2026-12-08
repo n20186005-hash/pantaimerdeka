@@ -29,6 +29,11 @@ const snapshot = {
   en: 'Checked 19 October 2026: Google Maps lists 4.2/5 from 6,669 reviews and 24-hour access. This is a third-party rating, not reviews collected by this site. Listed hours do not guarantee safe night access or that all facilities are open; check local conditions and boat operations before travelling.',
   zh: '2026年10月19日核对：Google 地图显示4.2/5分、6,669条评论及24小时开放。这是第三方评分，并非本站收集的评价。地图时段不保证夜间安全或所有设施开放；出发前请确认当地情况与船只运营。'
 };
+const homeA11y = {
+  ms: { summary: 'Maklumat ringkas', map: 'Peta Pantai Merdeka', mapLanguage: 'ms', mapRegion: 'my' },
+  en: { summary: 'Visitor information at a glance', map: 'Map of Pantai Merdeka', mapLanguage: 'en', mapRegion: 'my' },
+  zh: { summary: '到访信息一览', map: '独立海滩地图', mapLanguage: 'zh-CN', mapRegion: 'my' }
+}[locale];
 const localeKeys = Object.keys(locales) as LocaleKey[];
 ---
 <BaseLayout title={c.meta.title} description={c.meta.description} {locale}>
@@ -50,6 +55,8 @@ const localeKeys = Object.keys(locales) as LocaleKey[];
                 class={`lang-link ${k === locale ? 'is-active' : ''}`}
                 href={localizePath('/', k)}
                 hreflang={k === 'zh' ? 'zh-Hans' : k}
+                lang={k === 'zh' ? 'zh-Hans' : k}
+                aria-label={locales[k].label}
                 aria-current={k === locale ? 'page' : undefined}
               >{k.toUpperCase()}</a>
               {i < localeKeys.length - 1 ? <span class="lang-sep" aria-hidden="true">/</span> : null}
@@ -80,7 +87,7 @@ const localeKeys = Object.keys(locales) as LocaleKey[];
               <a class="button" href={localizePath('/#rancang', locale)}>{c.hero.secondaryCta}</a>
             </div>
           </div>
-          <aside class="hero-side reveal" aria-label="Maklumat ringkas">
+          <aside class="hero-side reveal" aria-label={homeA11y.summary}>
             <p>{c.hero.coordsLabel}</p>
             <strong set:html={c.hero.coordsValue.replace(/\n/g, '<br />')} />
             <p style="margin-top:1.5rem">{c.hero.accessLabel}</p>
@@ -218,7 +225,7 @@ const localeKeys = Object.keys(locales) as LocaleKey[];
           </div>
         </div>
         <div class="map-frame">
-          <iframe title="Peta Pantai Merdeka" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127050.24604874113!2d100.21504719726559!3d5.666757000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x304b273c97b62277%3A0x5439c36b581a8d00!2sPantai%20Merdeka!5e0!3m2!1sms!2smy!4v1786602456303!5m2!1sms!2smy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe title={homeA11y.map} src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127050.24604874113!2d100.21504719726559!3d5.666757000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x304b273c97b62277%3A0x5439c36b581a8d00!2sPantai%20Merdeka!5e0!3m2!1s${homeA11y.mapLanguage}!2s${homeA11y.mapRegion}!4v1786602456303!5m2!1s${homeA11y.mapLanguage}!2s${homeA11y.mapRegion}&hl=${homeA11y.mapLanguage}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           <span class="map-label">{c.routes.mapLabel}</span>
         </div>
       </div>

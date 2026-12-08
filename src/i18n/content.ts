@@ -711,10 +711,10 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
       title: '河的对岸，与沿海一线，还有更多去处。',
       copy: '将这片海滩视作更长一天的一部分，而非唯一停留点。',
       cards: [
-        { slug: 'tanjung-dawai', span: '跨河而行', title: 'Tanjung Dawai', copy: '以小艇横越 Sungai Merbok（莫博河）河口相连的沿海小镇，班次以现行运营时刻为准。' },
-        { span: '水文足迹', title: 'Muara Merbok（莫博河口）', copy: '这片河流与沿海腹地提醒访客：Kuala Muda 的地貌由水流、红树林与渔村共同塑造。' },
-        { slug: 'gunung-jerai', span: '远方轮廓', title: 'Gunung Jerai（杰来山）', copy: '吉打州标志性山峰，在天气允许时，偶可从海岸一带望见其轮廓。' },
-        { span: '邻近海岸', title: 'Pulau Sayak', copy: 'Pulau Sayak 沿海一带，以虾面（mee udang）等海鲜料理闻名；请于现场直接核实营业时间与供应情况。' }
+        { slug: 'tanjung-dawai', span: '跨河而行', title: '丹绒达外（Tanjung Dawai）', copy: '以小艇横越 Sungai Merbok（莫博河）河口相连的沿海小镇，班次以现行运营时刻为准。' },
+        { span: '水文足迹', title: '莫博河口（Muara Merbok）', copy: '这片河流与沿海腹地提醒访客：Kuala Muda 的地貌由水流、红树林与渔村共同塑造。' },
+        { slug: 'gunung-jerai', span: '远方轮廓', title: '日莱峰（Gunung Jerai）', copy: '吉打州标志性山峰，在天气允许时，偶可从海岸一带望见其轮廓。' },
+        { span: '邻近海岸', title: 'Pulau Sayak 沿岸', copy: 'Pulau Sayak 沿海一带，以虾面（mee udang）等海鲜料理闻名；请于现场直接核实营业时间与供应情况。' }
       ]
     },
     gallery: {
