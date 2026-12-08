@@ -5,12 +5,37 @@ import SiteFooter from './SiteFooter.astro';
 import { locales, type LocaleKey } from '../i18n/config';
 import { localizePath } from '../i18n/routing';
 import { attractions, nearbyPath, photoPath, mapPath, type Attraction } from '../data/nearby';
+import { expansion } from '../data/nearby-expansion';
+import { management } from '../data/nearby-management';
+import { additionalPhotos } from '../data/nearby-photos';
 import { nearbyLabels } from '../data/nearby-labels';
 
 interface Props { locale: LocaleKey; place?: Attraction }
 const { locale, place } = Astro.props;
 const labels = nearbyLabels[locale];
 const content = place?.text[locale];
+const detail = place && expansion[place.slug][locale];
+const oversight = place && management[place.slug];
+const photos = place && additionalPhotos[place.slug];
+const managementText = oversight?.[locale] ?? place?.operator?.[locale];
+const region = place?.pin.endsWith('Pulau Pinang') ? 'Pulau Pinang' : 'Kedah';
+const languageCopy = {
+  ms: {
+    about: 'Tentang', context: 'Sejarah dan latar tempat', observe: 'Perkara yang patut diperhatikan',
+    gallery: 'Foto lokasi', managementSource: 'Rujukan pengurusan', visit: 'Sebelum berangkat',
+    namedMap: (name: string) => `Lihat ${name} dalam Google Maps`
+  },
+  en: {
+    about: 'About', context: 'History and background', observe: 'What to look for',
+    gallery: 'Photos of the site', managementSource: 'Management information', visit: 'Before you go',
+    namedMap: (name: string) => `View ${name} on Google Maps`
+  },
+  zh: {
+    about: '关于', context: '历史与地点背景', observe: '景观、建筑与观察重点',
+    gallery: '景点实景', managementSource: '管理资料来源', visit: '游览须知',
+    namedMap: (name: string) => `在 Google 地图查看${name}`
+  }
+}[locale];
 const image = place && content ? { path: photoPath(place.slug), alt: content.name } : undefined;
 const title = content ? `${content.name} | ${labels.title}` : labels.title;
 const description = content?.introduction ?? labels.indexDescription;
@@ -33,7 +58,7 @@ const structuredData = place && content && image && map ? {
   description,
   url: url.href,
   image: new URL(image.path, Astro.site).href,
-  address: { '@type': 'PostalAddress', streetAddress: place.address, addressRegion: 'Kedah', addressCountry: 'MY' },
+  address: { '@type': 'PostalAddress', streetAddress: place.address, addressRegion: region, addressCountry: 'MY' },
   hasMap: map,
   inLanguage: locale === 'zh' ? 'zh-Hans' : locale
 } : undefined;
@@ -61,30 +86,41 @@ const structuredData = place && content && image && map ? {
       <h1 id="nearby-title">{content?.name ?? labels.title}</h1>
       <p>{description}</p>
       {place && <p>{place.address}{place.hours && ` · ${place.hours[locale]}`}</p>}
-      {map && <a class="button button--warm" href={map}>{labels.map}</a>}
+      {map && content && <a class="button button--warm" href={map}>{languageCopy.namedMap(content.name)}</a>}
     </div>
   </header>
 
   <main id="kandungan" aria-labelledby="nearby-title">
-    {place && content && image && map && (
+    {place && content && detail && image && map && (
       <article class="guide-body">
+        <section class="guide-about" aria-labelledby="guide-about">
+          <h2 id="guide-about">{languageCopy.about}{locale === 'zh' ? '' : ' '}{content.name}</h2>
+          {managementText && (
+            <div class="guide-management">
+              <h3>{labels.operator}</h3>
+              <p>{managementText}</p>
+              <a href={oversight?.source ?? place.source}>{languageCopy.managementSource}</a>
+            </div>
+          )}
+          <h3>{languageCopy.context}</h3>
+          <p>{detail.background}</p>
+        </section>
         <figure class="guide-photo">
           <img src={image.path} alt={image.alt} width="720" height="480" fetchpriority="high" />
           <figcaption>{content.name} · <a href={place.photoSource}>{place.credit}</a></figcaption>
         </figure>
         <section>
           <h2>{labels.plan}</h2>
-          <p>{content.advice}</p>
+          <p>{detail.approach}</p>
         </section>
         <section>
           <h2>{labels.highlights}</h2>
           <p>{content.highlights}</p>
+          <h3>{languageCopy.observe}</h3>
+          <p>{detail.observe}</p>
         </section>
         <section>
-          <h2>{labels.about}</h2>
-          <p>{content.introduction}</p>
-          {place.operator && <p><strong>{labels.operator}</strong> · {place.operator[locale]}</p>}
-          <h3>{labels.facts}</h3>
+          <h2>{labels.facts}</h2>
           <dl class="guide-facts">
             <div><dt>{labels.location}</dt><dd>{place.address}</dd></div>
             <div><dt>{labels.hours}</dt><dd>{place.hours?.[locale] ?? labels.consult}</dd></div>
@@ -100,9 +136,22 @@ const structuredData = place && content && image && map ? {
           <ol>{content.route.map(step => <li>{step}</li>)}</ol>
         </section>
         <section>
+          <h2>{languageCopy.visit}</h2>
+          <p>{content.advice}</p>
+        </section>
+        <section>
           <h2>{labels.photo}</h2>
           <p>{content.photo}</p>
         </section>
+        {photos && (
+          <section>
+            <h2>{languageCopy.gallery}</h2>
+            <figure class="guide-photo">
+              <img src={photoPath(photos.file)} alt={photos[locale]} width="720" height="480" loading="lazy" />
+              <figcaption>{photos[locale]} · <a href={photos.source}>Experience Kedah</a></figcaption>
+            </figure>
+          </section>
+        )}
         <section>
           <h2>{labels.stay}</h2>
           <p>{labels.stays[place.base]}</p>
@@ -114,10 +163,11 @@ const structuredData = place && content && image && map ? {
         <section>
           <h2>{labels.directions}</h2>
           <p>{place.address}</p>
-          <a href={map}>{labels.map}</a> · <a href={place.source}>{labels.source}</a>
+          <a href={map}>{languageCopy.namedMap(content.name)}</a> · <a href={place.source}>{labels.source}</a>
         </section>
         <section>
           <h2>{labels.faq}</h2>
+          <details><summary>{detail.question}</summary><p>{detail.answer}</p></details>
           {labels.questions.map((question, index) => (
             <details><summary>{question}</summary><p>{faq[index]}</p></details>
           ))}
@@ -147,6 +197,9 @@ const structuredData = place && content && image && map ? {
   .legal-hero h1 { max-width: 24ch; line-height: 1; overflow-wrap: anywhere; }
   .legal-hero p { max-width: 64ch; }
   .guide-body { width: min(100% - 2.5rem, 64rem); margin: 0 auto; padding-block: 2.5rem; }
+  .guide-about { margin-bottom: 1.55rem; }
+  .guide-management { margin-block: 1rem; padding: 1rem 1.25rem; background: #eaf2ee; border-inline-start: 3px solid var(--strait); }
+  .guide-management h3 { margin-top: 0; }
   .guide-body section { padding-block: 1rem; }
   .guide-body h2, .guide-body h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; }
   .guide-body h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); color: var(--strait); }

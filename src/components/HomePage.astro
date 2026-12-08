@@ -236,7 +236,7 @@ const localeKeys = Object.keys(locales) as LocaleKey[];
         {c.nearby.cards.map(card => (
           <article class="nearby-card">
             <span>{card.span}</span>
-            <h3>{card.title}</h3>
+            <h3>{card.slug ? <a href={localizePath(`/nearby/${card.slug}/`, locale)}>{card.title}</a> : card.title}</h3>
             <p>{card.copy}</p>
           </article>
         ))}
