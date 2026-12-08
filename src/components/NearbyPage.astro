@@ -9,12 +9,19 @@ import { expansion } from '../data/nearby-expansion';
 import { management } from '../data/nearby-management';
 import { additionalPhotos } from '../data/nearby-photos';
 import { nearbyRatings } from '../data/nearby-ratings';
+import { planning } from '../data/nearby-planning';
+import { visitorFacts } from '../data/nearby-visitor-facts';
+import { visitCopy } from '../data/nearby-visit-copy';
 import { nearbyLabels } from '../data/nearby-labels';
 
 interface Props { locale: LocaleKey; place?: Attraction }
 const { locale, place } = Astro.props;
 const labels = nearbyLabels[locale];
+const copy = visitCopy[locale];
 const content = place?.text[locale];
+const visit = place && planning[place.slug];
+const itinerary = visit?.text[locale];
+const practical = place ? visitorFacts[place.slug] : undefined;
 const detail = place && expansion[place.slug][locale];
 const oversight = place && management[place.slug];
 const rating = place && nearbyRatings[place.slug];
@@ -23,7 +30,7 @@ const managementText = oversight?.[locale] ?? place?.operator?.[locale];
 const region = place?.pin.endsWith('Pulau Pinang') ? 'Pulau Pinang' : 'Kedah';
 const languageCopy = {
   ms: {
-    about: 'Tentang', context: 'Sejarah dan latar tempat', observe: 'Perkara yang patut diperhatikan',
+    about: 'Tentang', observe: 'Perkara yang patut diperhatikan',
     gallery: 'Foto lokasi', managementSource: 'Rujukan pengurusan', visit: 'Sebelum berangkat',
     checked: 'disemak pada', snapshot: 'tarikh data sumber', closed: 'Ditutup secara kekal',
     closedNotice: 'Penyenaraian taman air ini ditandakan tutup secara kekal. Foto dan ulasan di bawah merakam taman semasa ia beroperasi.',
@@ -31,7 +38,7 @@ const languageCopy = {
     namedMap: (name: string) => `Lihat ${name} dalam Google Maps`
   },
   en: {
-    about: 'About', context: 'History and background', observe: 'What to look for',
+    about: 'About', observe: 'What to look for',
     gallery: 'Photos of the site', managementSource: 'Management information', visit: 'Before you go',
     checked: 'checked on', snapshot: 'source snapshot dated', closed: 'Permanently closed',
     closedNotice: 'This water park is listed as permanently closed. The photos and reviews below show the park when it was operating.',
@@ -39,7 +46,7 @@ const languageCopy = {
     namedMap: (name: string) => `View ${name} on Google Maps`
   },
   zh: {
-    about: '关于', context: '历史与地点背景', observe: '景观、建筑与观察重点',
+    about: '关于', observe: '景观、建筑与观察重点',
     gallery: '景点实景', managementSource: '管理资料来源', visit: '游览须知',
     checked: '查阅日期', snapshot: '来源数据日期', closed: '永久关闭',
     closedNotice: '这座水上乐园的地点记录标为永久关闭。下方实景照片与评价记录的是营业期间的情况。',
@@ -59,12 +66,15 @@ const formatDate = (value: string) => new Intl.DateTimeFormat(formatLocale, {
   timeZone: 'UTC'
 }).format(new Date(value));
 const ratingSummary = rating && `${rating.score.toFixed(1)}/5 · ${languageCopy.count(rating.count.toLocaleString(formatLocale))}`;
-const hours = rating?.closed ? languageCopy.closed : place?.hours?.[locale];
-const related = place ? attractions.filter(item => item.slug !== place.slug && item.base === place.base).slice(0, 3) : attractions;
+const closed = visit?.window === 'closed';
+const hours = rating?.closed ? languageCopy.closed : practical?.hours?.[locale] ?? place?.hours?.[locale];
+const visitTime = hours ?? (visit && copy.windows[visit.window]);
+const admission = visit && (closed ? copy.fees.closed : practical?.price?.[locale] ?? place?.price?.[locale] ?? copy.fees[visit.fee]);
+const related = visit ? visit.related.flatMap(slug => attractions.filter(item => item.slug === slug)) : attractions;
 const faq = place && content ? [
   content.route[0],
   `${languageCopy.mapSearch} · ${place.pin} · ${place.address}`,
-  hours ?? content.advice,
+  visitTime ?? content.advice,
   content.photo,
   labels.stays[place.base]
 ] : [];
@@ -103,17 +113,18 @@ const structuredData = place && content && image && map ? {
     <div class="legal-hero">
       <h1 id="nearby-title">{content?.name ?? labels.title}</h1>
       <p>{description}</p>
-      {place && <p>{place.address}{hours && ` · ${hours}`}</p>}
+      {place && <p>{place.address}{visitTime && ` · ${visitTime}`}</p>}
       {ratingSummary && <p class="guide-score"><a href="#visitor-reviews">Google Maps · {ratingSummary}</a></p>}
       {map && content && <a class="button button--warm" href={map}>{languageCopy.namedMap(content.name)}</a>}
     </div>
   </header>
 
   <main id="kandungan" aria-labelledby="nearby-title">
-    {place && content && detail && image && map && (
+    {place && content && detail && visit && itinerary && image && map && (
       <article class="guide-body">
         <section class="guide-about" aria-labelledby="guide-about">
-          <h2 id="guide-about">{languageCopy.about}{locale === 'zh' ? '' : ' '}{content.name}</h2>
+          <h2 id="guide-about">{copy.explore}{locale === 'zh' ? '' : ' '}{content.name}</h2>
+          <p>{content.introduction}</p>
           {managementText && (
             <div class="guide-management">
               <h3>{labels.operator}</h3>
@@ -122,8 +133,6 @@ const structuredData = place && content && image && map ? {
             </div>
           )}
           {rating?.closed && <p><strong>{languageCopy.closedNotice}</strong> <a href={rating.source}>{languageCopy.ratingSource} {rating.publisher}</a></p>}
-          <h3>{languageCopy.context}</h3>
-          <p>{detail.background}</p>
         </section>
         <figure class="guide-photo">
           <img src={image.path} alt={image.alt} width="720" height="480" fetchpriority="high" />
@@ -131,33 +140,65 @@ const structuredData = place && content && image && map ? {
         </figure>
         <section>
           <h2>{labels.plan}</h2>
-          <p>{detail.approach}</p>
+          <p>{itinerary.plan}</p>
+          {!closed && <p>{detail.approach}</p>}
         </section>
         <section>
           <h2>{labels.highlights}</h2>
           <p>{content.highlights}</p>
-          <h3>{languageCopy.observe}</h3>
-          <p>{detail.observe}</p>
+        </section>
+        <section>
+          <h2>{languageCopy.about}{locale === 'zh' ? '' : ' '}{content.name}</h2>
+          <p>{detail.background}</p>
         </section>
         <section>
           <h2>{labels.facts}</h2>
           <dl class="guide-facts">
+            <div><dt>{copy.kind}</dt><dd>{copy.kinds[visit.kind]}</dd></div>
             <div><dt>{labels.location}</dt><dd>{place.address}</dd></div>
-            <div><dt>{labels.hours}</dt><dd>{hours ?? labels.consult}</dd></div>
-            <div><dt>{labels.price}</dt><dd>{place.price?.[locale] ?? labels.ticket}</dd></div>
+            <div><dt>{copy.access}</dt><dd>{itinerary.arrival}</dd></div>
+            {visit.duration && <div><dt>{copy.duration}</dt><dd>{visit.duration} {copy.minutes}</dd></div>}
+            {ratingSummary && <div><dt>Google Maps</dt><dd><a href="#visitor-reviews">{ratingSummary}</a></dd></div>}
           </dl>
         </section>
         <section>
+          <h2>{labels.hours}</h2>
+          <p>{visitTime}</p>
+          {hours && !closed && <p>{copy.localHours}</p>}
+          <a href={practical?.source ?? place.source}>{hours ? copy.hoursSource : labels.source}</a>
+        </section>
+        <section>
+          <h2>{labels.price}</h2>
+          <p>{admission}</p>
+          {practical?.price && <a href={practical.source}>{copy.hoursSource}</a>}
+        </section>
+        <section>
           <h2>{labels.travel}</h2>
-          <p>{content.arrival}</p>
+          <p>{itinerary.arrival}</p>
+          {!closed && <p>{content.arrival}</p>}
+          {(place.slug === 'sungai-petani-clock-tower' || place.slug === 'laman-seni') &&
+            <a href="https://www.ktmb.com.my/assets/pdf/2026/Jadual-Komuter-Utara_Update%2026022026.pdf">{copy.journeySource}</a>}
+        </section>
+        <section>
+          <h2>{copy.culture}</h2>
+          <h3>{languageCopy.observe}</h3>
+          <p>{detail.observe}</p>
         </section>
         <section>
           <h2>{labels.route}</h2>
-          <ol>{content.route.map(step => <li>{step}</li>)}</ol>
+          {closed ? (
+            <details>
+              <summary>{copy.historical}</summary>
+              <p>{detail.approach}</p>
+              <p>{content.arrival}</p>
+              <p>{content.advice}</p>
+              <ol>{content.route.map(step => <li>{step}</li>)}</ol>
+            </details>
+          ) : <ol>{content.route.map(step => <li>{step}</li>)}</ol>}
         </section>
         <section>
           <h2>{languageCopy.visit}</h2>
-          <p>{content.advice}</p>
+          {closed ? <p>{itinerary.answer}</p> : <p>{content.advice}</p>}
         </section>
         <section>
           <h2>{labels.photo}</h2>
@@ -197,15 +238,19 @@ const structuredData = place && content && image && map ? {
         </section>
         <section>
           <h2>{labels.faq}</h2>
-          <details><summary>{detail.question}</summary><p>{detail.answer}</p></details>
+          <details><summary>{itinerary.question}</summary><p>{itinerary.answer}</p></details>
+          <details><summary>{copy.feeQuestion}</summary><p>{admission}</p></details>
+          <details><summary>{copy.arrivalQuestion}</summary><p>{itinerary.arrival}</p></details>
+          <details><summary>{detail.question}</summary><p>{closed && visitTime ? `${visitTime} ` : ''}{detail.answer}</p></details>
           {labels.questions.map((question, index) => (
-            <details><summary>{question}</summary><p>{faq[index]}</p></details>
+            <details><summary>{question}</summary><p>{closed && (index === 0 || index === 3) && visitTime ? `${visitTime} ` : ''}{faq[index]}</p></details>
           ))}
         </section>
       </article>
     )}
     <section class="guide-body guide-directory" aria-label={place ? labels.related : labels.index}>
       {place && <h2>{labels.related}</h2>}
+      {place && <p><a href={nearbyPath(locale)}>{labels.index}</a></p>}
       <ul>
         {related.map(item => (
           <li>
