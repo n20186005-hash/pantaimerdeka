@@ -8,6 +8,7 @@ import { attractions, nearbyPath, photoPath, mapPath, type Attraction } from '..
 import { expansion } from '../data/nearby-expansion';
 import { management } from '../data/nearby-management';
 import { additionalPhotos } from '../data/nearby-photos';
+import { nearbyRatings } from '../data/nearby-ratings';
 import { nearbyLabels } from '../data/nearby-labels';
 
 interface Props { locale: LocaleKey; place?: Attraction }
@@ -16,6 +17,7 @@ const labels = nearbyLabels[locale];
 const content = place?.text[locale];
 const detail = place && expansion[place.slug][locale];
 const oversight = place && management[place.slug];
+const rating = place && nearbyRatings[place.slug];
 const photos = place && additionalPhotos[place.slug];
 const managementText = oversight?.[locale] ?? place?.operator?.[locale];
 const region = place?.pin.endsWith('Pulau Pinang') ? 'Pulau Pinang' : 'Kedah';
@@ -23,16 +25,25 @@ const languageCopy = {
   ms: {
     about: 'Tentang', context: 'Sejarah dan latar tempat', observe: 'Perkara yang patut diperhatikan',
     gallery: 'Foto lokasi', managementSource: 'Rujukan pengurusan', visit: 'Sebelum berangkat',
+    checked: 'disemak pada', snapshot: 'tarikh data sumber', closed: 'Ditutup secara kekal',
+    closedNotice: 'Penyenaraian taman air ini ditandakan tutup secara kekal. Foto dan ulasan di bawah merakam taman semasa ia beroperasi.',
+    mapSearch: 'Carian Google Maps', ratingSource: 'Sumber angka', count: (count: string) => `${count} ulasan`,
     namedMap: (name: string) => `Lihat ${name} dalam Google Maps`
   },
   en: {
     about: 'About', context: 'History and background', observe: 'What to look for',
     gallery: 'Photos of the site', managementSource: 'Management information', visit: 'Before you go',
+    checked: 'checked on', snapshot: 'source snapshot dated', closed: 'Permanently closed',
+    closedNotice: 'This water park is listed as permanently closed. The photos and reviews below show the park when it was operating.',
+    mapSearch: 'Google Maps search', ratingSource: 'Figures from', count: (count: string) => `${count} ${count === '1' ? 'review' : 'reviews'}`,
     namedMap: (name: string) => `View ${name} on Google Maps`
   },
   zh: {
     about: '关于', context: '历史与地点背景', observe: '景观、建筑与观察重点',
     gallery: '景点实景', managementSource: '管理资料来源', visit: '游览须知',
+    checked: '查阅日期', snapshot: '来源数据日期', closed: '永久关闭',
+    closedNotice: '这座水上乐园的地点记录标为永久关闭。下方实景照片与评价记录的是营业期间的情况。',
+    mapSearch: 'Google 地图搜索词', ratingSource: '数据来源', count: (count: string) => `${count} 条评价`,
     namedMap: (name: string) => `在 Google 地图查看${name}`
   }
 }[locale];
@@ -41,12 +52,19 @@ const title = content ? `${content.name} | ${labels.title}` : labels.title;
 const description = content?.introduction ?? labels.indexDescription;
 const currentPath = nearbyPath(locale, place?.slug);
 const url = new URL(currentPath, Astro.site);
-const map = place && mapPath(place.pin);
+const map = place && (rating?.map ?? mapPath(place.pin));
+const formatLocale = locale === 'zh' ? 'zh-CN' : locale === 'ms' ? 'ms-MY' : 'en-GB';
+const formatDate = (value: string) => new Intl.DateTimeFormat(formatLocale, {
+  dateStyle: 'long',
+  timeZone: 'UTC'
+}).format(new Date(value));
+const ratingSummary = rating && `${rating.score.toFixed(1)}/5 · ${languageCopy.count(rating.count.toLocaleString(formatLocale))}`;
+const hours = rating?.closed ? languageCopy.closed : place?.hours?.[locale];
 const related = place ? attractions.filter(item => item.slug !== place.slug && item.base === place.base).slice(0, 3) : attractions;
 const faq = place && content ? [
   content.route[0],
-  `${place.pin} · ${place.address}`,
-  place.hours?.[locale] ?? content.advice,
+  `${languageCopy.mapSearch} · ${place.pin} · ${place.address}`,
+  hours ?? content.advice,
   content.photo,
   labels.stays[place.base]
 ] : [];
@@ -85,7 +103,8 @@ const structuredData = place && content && image && map ? {
     <div class="legal-hero">
       <h1 id="nearby-title">{content?.name ?? labels.title}</h1>
       <p>{description}</p>
-      {place && <p>{place.address}{place.hours && ` · ${place.hours[locale]}`}</p>}
+      {place && <p>{place.address}{hours && ` · ${hours}`}</p>}
+      {ratingSummary && <p class="guide-score"><a href="#visitor-reviews">Google Maps · {ratingSummary}</a></p>}
       {map && content && <a class="button button--warm" href={map}>{languageCopy.namedMap(content.name)}</a>}
     </div>
   </header>
@@ -102,6 +121,7 @@ const structuredData = place && content && image && map ? {
               <a href={oversight?.source ?? place.source}>{languageCopy.managementSource}</a>
             </div>
           )}
+          {rating?.closed && <p><strong>{languageCopy.closedNotice}</strong> <a href={rating.source}>{languageCopy.ratingSource} {rating.publisher}</a></p>}
           <h3>{languageCopy.context}</h3>
           <p>{detail.background}</p>
         </section>
@@ -123,7 +143,7 @@ const structuredData = place && content && image && map ? {
           <h2>{labels.facts}</h2>
           <dl class="guide-facts">
             <div><dt>{labels.location}</dt><dd>{place.address}</dd></div>
-            <div><dt>{labels.hours}</dt><dd>{place.hours?.[locale] ?? labels.consult}</dd></div>
+            <div><dt>{labels.hours}</dt><dd>{hours ?? labels.consult}</dd></div>
             <div><dt>{labels.price}</dt><dd>{place.price?.[locale] ?? labels.ticket}</dd></div>
           </dl>
         </section>
@@ -156,8 +176,18 @@ const structuredData = place && content && image && map ? {
           <h2>{labels.stay}</h2>
           <p>{labels.stays[place.base]}</p>
         </section>
-        <section>
+        <section id="visitor-reviews">
           <h2>{labels.reviews}</h2>
+          {rating && (
+            <>
+              <p><strong>Google Maps · {ratingSummary}</strong></p>
+              <p>
+                {languageCopy.ratingSource} <a href={rating.source}>{rating.publisher}</a>
+                {' · '}{languageCopy.checked} <time datetime={rating.checked}>{formatDate(rating.checked)}</time>
+                {rating.snapshot && <> {' · '}{languageCopy.snapshot} <time datetime={rating.snapshot}>{formatDate(rating.snapshot)}</time></>}
+              </p>
+            </>
+          )}
           <a href={map}>{labels.readReviews}</a>
         </section>
         <section>
@@ -196,6 +226,7 @@ const structuredData = place && content && image && map ? {
 <style>
   .legal-hero h1 { max-width: 24ch; line-height: 1; overflow-wrap: anywhere; }
   .legal-hero p { max-width: 64ch; }
+  .guide-score a { text-decoration: underline; text-underline-offset: .2em; }
   .guide-body { width: min(100% - 2.5rem, 64rem); margin: 0 auto; padding-block: 2.5rem; }
   .guide-about { margin-bottom: 1.55rem; }
   .guide-management { margin-block: 1rem; padding: 1rem 1.25rem; background: #eaf2ee; border-inline-start: 3px solid var(--strait); }
