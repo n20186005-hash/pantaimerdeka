@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoMark from './LogoMark.astro';
+import SiteFooter from './SiteFooter.astro';
+import { locales, type LocaleKey } from '../i18n/config';
+import { localizePath } from '../i18n/routing';
+import { attractions, nearbyPath, photoPath, mapPath, type Attraction } from '../data/nearby';
+import { nearbyLabels } from '../data/nearby-labels';
+
+interface Props { locale: LocaleKey; place?: Attraction }
+const { locale, place } = Astro.props;
+const labels = nearbyLabels[locale];
+const content = place?.text[locale];
+const image = place && content ? { path: photoPath(place.slug), alt: content.name } : undefined;
+const title = content ? `${content.name} | ${labels.title}` : labels.title;
+const description = content?.introduction ?? labels.indexDescription;
+const currentPath = nearbyPath(locale, place?.slug);
+const url = new URL(currentPath, Astro.site);
+const map = place && mapPath(place.pin);
+const related = place ? attractions.filter(item => item.slug !== place.slug && item.base === place.base).slice(0, 3) : attractions;
+const faq = place && content ? [
+  content.route[0],
+  `${place.pin} · ${place.address}`,
+  place.hours?.[locale] ?? content.advice,
+  content.photo,
+  labels.stays[place.base]
+] : [];
+const structuredData = place && content && image && map ? {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': `${url}#attraction`,
+  name: content.name,
+  description,
+  url: url.href,
+  image: new URL(image.path, Astro.site).href,
+  address: { '@type': 'PostalAddress', streetAddress: place.address, addressRegion: 'Kedah', addressCountry: 'MY' },
+  hasMap: map,
+  inLanguage: locale === 'zh' ? 'zh-Hans' : locale
+} : undefined;
+---
+<BaseLayout {title} {description} {locale} {image}>
+  <header class="legal-header">
+    <div class="legal-header-inner">
+      <a class="brand" href={localizePath('/', locale)}>
+        <LogoMark class="brand-mark" />
+        <span>Pantai<br />Merdeka</span>
+      </a>
+      <nav class="nav" aria-label={labels.index}>
+        <a href={localizePath('/', locale)}>{labels.home}</a>
+        <a href={nearbyPath(locale)} aria-current={!place ? 'page' : undefined}>{labels.index}</a>
+        <span class="lang-switch">
+          {(Object.keys(locales) as LocaleKey[]).map(key => (
+            <a class:list={['lang-link', { 'is-active': key === locale }]} href={nearbyPath(key, place?.slug)}
+              hreflang={key === 'zh' ? 'zh-Hans' : key} lang={key === 'zh' ? 'zh-Hans' : key}
+              aria-current={key === locale ? 'page' : undefined} aria-label={locales[key].label}>{key.toUpperCase()}</a>
+          ))}
+        </span>
+      </nav>
+    </div>
+    <div class="legal-hero">
+      <h1 id="nearby-title">{content?.name ?? labels.title}</h1>
+      <p>{description}</p>
+      {place && <p>{place.address}{place.hours && ` · ${place.hours[locale]}`}</p>}
+      {map && <a class="button button--warm" href={map}>{labels.map}</a>}
+    </div>
+  </header>
+
+  <main id="kandungan" aria-labelledby="nearby-title">
+    {place && content && image && map && (
+      <article class="guide-body">
+        <figure class="guide-photo">
+          <img src={image.path} alt={image.alt} width="720" height="480" fetchpriority="high" />
+          <figcaption>{content.name} · <a href={place.photoSource}>{place.credit}</a></figcaption>
+        </figure>
+        <section>
+          <h2>{labels.plan}</h2>
+          <p>{content.advice}</p>
+        </section>
+        <section>
+          <h2>{labels.highlights}</h2>
+          <p>{content.highlights}</p>
+        </section>
+        <section>
+          <h2>{labels.about}</h2>
+          <p>{content.introduction}</p>
+          {place.operator && <p><strong>{labels.operator}</strong> · {place.operator[locale]}</p>}
+          <h3>{labels.facts}</h3>
+          <dl class="guide-facts">
+            <div><dt>{labels.location}</dt><dd>{place.address}</dd></div>
+            <div><dt>{labels.hours}</dt><dd>{place.hours?.[locale] ?? labels.consult}</dd></div>
+            <div><dt>{labels.price}</dt><dd>{place.price?.[locale] ?? labels.ticket}</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>{labels.travel}</h2>
+          <p>{content.arrival}</p>
+        </section>
+        <section>
+          <h2>{labels.route}</h2>
+          <ol>{content.route.map(step => <li>{step}</li>)}</ol>
+        </section>
+        <section>
+          <h2>{labels.photo}</h2>
+          <p>{content.photo}</p>
+        </section>
+        <section>
+          <h2>{labels.stay}</h2>
+          <p>{labels.stays[place.base]}</p>
+        </section>
+        <section>
+          <h2>{labels.reviews}</h2>
+          <a href={map}>{labels.readReviews}</a>
+        </section>
+        <section>
+          <h2>{labels.directions}</h2>
+          <p>{place.address}</p>
+          <a href={map}>{labels.map}</a> · <a href={place.source}>{labels.source}</a>
+        </section>
+        <section>
+          <h2>{labels.faq}</h2>
+          {labels.questions.map((question, index) => (
+            <details><summary>{question}</summary><p>{faq[index]}</p></details>
+          ))}
+        </section>
+      </article>
+    )}
+    <section class="guide-body guide-directory" aria-label={place ? labels.related : labels.index}>
+      {place && <h2>{labels.related}</h2>}
+      <ul>
+        {related.map(item => (
+          <li>
+            <a href={nearbyPath(locale, item.slug)}>
+              <img src={photoPath(item.slug)} alt="" width="720" height="480" loading="lazy" />
+              <strong>{item.text[locale].name}</strong>
+            </a>
+            <p>{item.address}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <SiteFooter {locale} />
+  {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+</BaseLayout>
+
+<style>
+  .legal-hero h1 { max-width: 24ch; line-height: 1; overflow-wrap: anywhere; }
+  .legal-hero p { max-width: 64ch; }
+  .guide-body { width: min(100% - 2.5rem, 64rem); margin: 0 auto; padding-block: 2.5rem; }
+  .guide-body section { padding-block: 1rem; }
+  .guide-body h2, .guide-body h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; }
+  .guide-body h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); color: var(--strait); }
+  .guide-body h3 { font-size: 1.55rem; }
+  .guide-body p, .guide-body li, .guide-body dd { max-width: 72ch; line-height: 1.65; }
+  .guide-body a { text-decoration: underline; text-underline-offset: .2em; }
+  .guide-photo { margin: 0 0 1.5rem; }
+  .guide-photo img { display: block; width: 100%; height: auto; max-height: 30rem; object-fit: contain; background: var(--strait-ink); }
+  .guide-photo figcaption { margin-top: .55rem; font-size: .85rem; }
+  .guide-facts { margin: 0; }
+  .guide-facts > div { padding: .8rem 0; border-bottom: 1px solid #c4c6bf; }
+  .guide-facts dt { font-weight: 800; }
+  .guide-facts dd { margin: .2rem 0 0; }
+  details { padding: .7rem 0; border-bottom: 1px solid #c4c6bf; }
+  summary { font-weight: 700; cursor: pointer; }
+  .guide-directory ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem; padding: 0; list-style: none; }
+  .guide-directory a { display: block; }
+  .guide-directory img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; margin-bottom: .5rem; }
+  .guide-directory p { margin: .3rem 0; }
+</style>

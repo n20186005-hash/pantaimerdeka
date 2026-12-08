@@ -1,0 +1,39 @@
+---
+import LogoMark from './LogoMark.astro';
+import type { LocaleKey } from '../i18n/config';
+import { localizePath, legalPagePath } from '../i18n/routing';
+import { getContent } from '../i18n/content';
+const { locale } = Astro.props as { locale: LocaleKey };
+const c = getContent(locale);
+---
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <a class="brand" href={localizePath('/', locale)}>
+        <LogoMark class="brand-mark" />
+        <span>Pantai<br />Merdeka</span>
+      </a>
+      <div class="footer-text-block">
+        <p>{c.footer.disclaimer}</p>
+        <p class="footer-sources">
+          <span class="footer-sources-label">{c.footer.sources.heading}:</span>
+          {c.footer.sources.items.map((item, i) => (
+            <>{i > 0 ? ', ' : ''}<a href={item.url} rel="noopener noreferrer" target="_blank">{item.text}</a></>
+          ))}
+        </p>
+        <p class="footer-copyright"><strong>{c.footer.copyright}</strong></p>
+        <p class="footer-imagerights">{c.footer.imageRights}</p>
+      </div>
+      <div class="footer-links-col">
+        <div class="footer-links footer-links--nav">
+          <a href={localizePath('/#rancang', locale)}>{c.footer.links.plan}</a>
+          <a href={localizePath('/#arah', locale)}>{c.footer.links.directions}</a>
+          <a href={localizePath('/#soalan', locale)}>{c.footer.links.faq}</a>
+        </div>
+        <div class="footer-links footer-links--legal">
+          <a href={legalPagePath(locale, 'privacy')}>{c.footer.legal.privacy}</a>
+          <a href={legalPagePath(locale, 'terms')}>{c.footer.legal.terms}</a>
+          <a href={legalPagePath(locale, 'cookies')}>{c.footer.legal.cookies}</a>
+        </div>
+      </div>
+    </div>
+  </footer>

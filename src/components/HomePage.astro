@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from './SiteFooter.astro';
 import LogoMark from '../components/LogoMark.astro';
 import type { LocaleKey } from '../i18n/config';
 import { locales } from '../i18n/config';
-import { localizePath, legalPagePath } from '../i18n/routing';
+import { localizePath } from '../i18n/routing';
 import { getContent } from '../i18n/content';
 interface Props { locale: LocaleKey; }
 const { locale } = Astro.props;
@@ -223,12 +224,13 @@ const localeKeys = Object.keys(locales) as LocaleKey[];
       </div>
     </section>
 
-    <section class="nearby" data-stamp={c.stamps.nearby} aria-labelledby="dekat-title">
+    <section class="nearby" data-stamp={c.stamps.nearby} id="dekat" aria-labelledby="dekat-title">
       <div class="nearby-head">
         <p class="section-number" style="color:var(--seafoam)">{c.nearby.sectionNumber}</p>
         <p class="eyebrow" style="color:var(--seafoam)">{c.nearby.eyebrow}</p>
         <h2 class="section-title" id="dekat-title">{c.nearby.title}</h2>
         <p class="section-copy">{c.nearby.copy}</p>
+        <a class="button" href={localizePath('/nearby/', locale)}>{{ ms: 'Terokai tempat berdekatan', en: 'Explore nearby attractions', zh: '浏览周边景点' }[locale]}</a>
       </div>
       <div class="nearby-grid">
         {c.nearby.cards.map(card => (
@@ -287,37 +289,7 @@ const localeKeys = Object.keys(locales) as LocaleKey[];
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <a class="brand" href={localizePath('/', locale)}>
-        <LogoMark class="brand-mark" />
-        <span>Pantai<br />Merdeka</span>
-      </a>
-      <div class="footer-text-block">
-        <p>{c.footer.disclaimer}</p>
-        <p class="footer-sources">
-          <span class="footer-sources-label">{c.footer.sources.heading}:</span>
-          {c.footer.sources.items.map((item, i) => (
-            <>{i > 0 ? ', ' : ''}<a href={item.url} rel="noopener noreferrer" target="_blank">{item.text}</a></>
-          ))}
-        </p>
-        <p class="footer-copyright"><strong>{c.footer.copyright}</strong></p>
-        <p class="footer-imagerights">{c.footer.imageRights}</p>
-      </div>
-      <div class="footer-links-col">
-        <div class="footer-links footer-links--nav">
-          <a href={localizePath('/#rancang', locale)}>{c.footer.links.plan}</a>
-          <a href={localizePath('/#arah', locale)}>{c.footer.links.directions}</a>
-          <a href={localizePath('/#soalan', locale)}>{c.footer.links.faq}</a>
-        </div>
-        <div class="footer-links footer-links--legal">
-          <a href={legalPagePath(locale, 'privacy')}>{c.footer.legal.privacy}</a>
-          <a href={legalPagePath(locale, 'terms')}>{c.footer.legal.terms}</a>
-          <a href={legalPagePath(locale, 'cookies')}>{c.footer.legal.cookies}</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter {locale} />
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify(placeData)}></script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqData)}></script>
