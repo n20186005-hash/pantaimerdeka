@@ -543,7 +543,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
         meta: { title: 'Privacy Policy · Pantai Merdeka Visitor Guide', description: 'Official privacy policy for the Pantai Merdeka Visitor Guide, Kota Kuala Muda — data collected, usage, third parties and your rights under the Malaysian Personal Data Protection Act 2010 and the EU GDPR.' },
         pageTitle: 'Privacy Policy',
         updated: 'Last updated: August 2026',
-        intro: 'The Pantai Merdeka Visitor Guide, published under an independent, non-commercial coastal visitor-guide initiative for the Kuala Muda shoreline, is committed to protecting the privacy of every visitor. This policy describes the minimum data collected, how it is used, the third parties involved and your rights under the Personal Data Protection Act 2010 (Malaysia) and, where applicable, the General Data Protection Regulation (GDPR) of the European Union.',
+        intro: 'The Pantai Merdeka Visitor Guide, published under an independent coastal visitor-guide initiative for the Kuala Muda shoreline, is committed to protecting the privacy of every visitor. This policy describes the minimum data collected, how it is used, the third parties involved and your rights under the Personal Data Protection Act 2010 (Malaysia) and, where applicable, the General Data Protection Regulation (GDPR) of the European Union.',
         sections: [
           { heading: 'Information we collect', paragraphs: ['We only collect the minimum data necessary for the reliable delivery of content and stable functioning of the site. Under ordinary circumstances this dataset may include the following:'], list: ['Standard access-log data: IP address, browser type, pages requested, referring URL and visit timestamp', 'This static site sets no first-party cookies or localStorage; language selection uses page links', 'This site has no contact form or personal-data submission fields'] },
           { heading: 'How we use your information', paragraphs: ['The data collected is used exclusively for the following purposes, with no first-party targeted advertising pipelines:'], list: ['Improving site content, structure and usability based on aggregated usage patterns', 'Monitoring server stability, identifying errors and optimising static-asset delivery', 'Responding to requests, queries or visitor feedback', 'Complying with the legal obligations incumbent on a Malaysian-based web publisher'] },
@@ -767,7 +767,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
         meta: { title: '隐私政策 · Pantai Merdeka 访客指南', description: '吉打州瓜拉慕达县 Pantai Merdeka 访客指南的官方隐私政策——涵盖收集数据种类、用途、第三方服务及依据《2010 年马来西亚个人数据保护法》与欧盟 GDPR 您所享有的权利。' },
         pageTitle: '隐私政策',
         updated: '最后更新：2026 年 8 月',
-        intro: 'Pantai Merdeka 访客指南由一项独立、非营利的吉打沿海访客资讯计划运营，始终致力于保护每位访客的隐私。本政策阐明本项目收集数据的最低范围、使用方式、涉及第三方，以及在《2010 年个人数据保护法》（马来西亚）与适用情形下欧盟《通用数据保护条例》（GDPR）之下，您所享有的各项权利。',
+        intro: 'Pantai Merdeka 访客指南由一项独立的吉打沿海访客资讯计划运营，始终致力于保护每位访客的隐私。本政策阐明本项目收集数据的最低范围、使用方式、涉及第三方，以及在《2010 年个人数据保护法》（马来西亚）与适用情形下欧盟《通用数据保护条例》（GDPR）之下，您所享有的各项权利。',
         sections: [
           { heading: '我们收集的信息', paragraphs: ['我们仅收集稳定交付内容与维持网站基本功能所必需的最低限度数据。在常规场景下，数据集可能包含以下类别：'], list: ['标准访问日志：IP 地址、浏览器类型、请求页面、来源 URL 与访问时间戳', '本静态网站不设置第一方 Cookie 或 localStorage；语言通过页面链接选择', '本网站不设联系表单或个人数据提交字段'] },
           { heading: '我们如何使用您的信息', paragraphs: ['收集到的数据仅专用于以下目的，本项目不构建任何第一方定向广告通道：'], list: ['基于聚合使用模式，改进内容、结构与整体可用性', '监测服务稳定性、定位异常并优化静态资源分发', '回应访客的请求、问询与反馈', '履行马来西亚境内网站发布者应承担的法定义务'] },
