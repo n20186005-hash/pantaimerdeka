@@ -77,6 +77,7 @@ const tableOfContentsLabel = locale === 'ms' ? 'Kandungan' : locale === 'en' ? '
           <section id={`sec-${i + 1}`} class="legal-section">
             <h2><span>{String(i + 1).padStart(2, '0')}</span>{s.heading}</h2>
             {s.paragraphs.map(p => <p>{p}</p>)}
+            {s.link && <p><a class="underline" href={s.link.url}>{s.link.label}</a></p>}
             {s.list && s.list.length > 0 ? (
               <ul>{s.list.map(x => <li>{x}</li>)}</ul>
             ) : null}

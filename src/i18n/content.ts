@@ -12,6 +12,13 @@ export interface FaqItem {
   a: string;
 }
 
+interface LegalSection {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+  link?: { label: string; url: string };
+}
+
 export interface ContentDictionary {
   meta: {
     title: string;
@@ -124,14 +131,14 @@ export interface ContentDictionary {
       pageTitle: string;
       updated: string;
       intro: string;
-      sections: { heading: string; paragraphs: string[]; list?: string[] }[];
+      sections: LegalSection[];
     };
     terms: {
       meta: { title: string; description: string };
       pageTitle: string;
       updated: string;
       intro: string;
-      sections: { heading: string; paragraphs: string[]; list?: string[] }[];
+      sections: LegalSection[];
     };
     cookies: {
       meta: { title: string; description: string };
@@ -318,14 +325,15 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
       privacy: {
         meta: { title: 'Dasar Privasi · Panduan Pelawat Pantai Merdeka', description: 'Dasar privasi rasmi untuk Panduan Pelawat Pantai Merdeka, Kota Kuala Muda — jenis data yang dikumpul, penggunaan, pihak ketiga dan hak anda di bawah Akta Perlindungan Data Peribadi 2010 (APDP) serta GDPR.' },
         pageTitle: 'Dasar Privasi',
-        updated: 'Masa kemas kini terakhir: Ogos 2026',
+        updated: 'Masa kemas kini terakhir: Disember 2026',
         intro: 'Panduan Pelawat Pantai Merdeka yang diselenggara di bawah inisiatif panduan pelawat tidak rasmi untuk pesisir Kuala Muda, Kedah komited untuk melindungi privasi pelawat. Dasar ini menerangkan jenis data minimum yang dikumpul, cara ia digunakan, pihak ketiga yang terlibat, serta hak anda di bawah Akta Perlindungan Data Peribadi 2010 (Malaysia) dan, jika berkenaan, Peraturan Perlindungan Data Am (GDPR) Kesatuan Eropah.',
         sections: [
           { heading: 'Maklumat yang kami kumpul', paragraphs: ['Kami hanya mengumpul data minimum yang perlu untuk penyampaian kandungan dan fungsi laman yang stabil. Dalam keadaan biasa, set data ini mungkin terdiri daripada perkara berikut:'], list: ['Data log pelayaran standard: alamat IP, jenis penyemak imbas, halaman yang diminta, rujukan keluar dan masa lawatan', 'Laman statik ini tidak menetapkan kuki pihak pertama atau localStorage; bahasa dipilih melalui pautan halaman', 'Tiada borang hubungan atau medan penghantaran data peribadi tersedia pada laman ini'] },
           { heading: 'Cara maklumat digunakan', paragraphs: ['Data yang dikumpul digunakan secara eksklusif untuk tujuan berikut, tanpa penyeragaman iklan bertarget pada pihak pertama:'], list: ['Memperbaiki kandungan, struktur dan kebolehgunaan laman berdasarkan pola penggunaan agregat', 'Memantau kestabilan pelayan, mengenal pasti ralat dan mengoptimumkan penghantaran sumber statik', 'Menyah balik permintaan, soalan atau maklum balas pelawat', 'Mematuhi kewajipan undang-undang yang dikenakan kepada penerbit laman di Malaysia'] },
           { heading: 'Perkhidmatan pihak ketiga', paragraphs: ['Laman ini boleh memuatkan kandungan terbenam atau prasyarat luar yang dikendalikan oleh pihak ketiga. Setiap perkhidmatan ini mempunyai dasar privasi sendiri yang berasingan dan bebas daripada dasar ini.'], list: ['Peta Google (Google Maps): benam peta untuk arah lokasi Pantai Merdeka; boleh menetapkan kuki pihak ketiga bawah domain Google LLC', 'Prestasi dan penghantaran sumber pada platform penerbitan Cloudflare; log capaian terurus mengikut dasar privasi Cloudflare', 'Tiada analitik tingkah laku pihak pertama (contoh: Google Analytics) diaktifkan secara lalai; sekiranya diaktifkan kemudian, persetujuan eksplisit akan diminta terlebih dahulu'] },
           { heading: 'Hak anda', paragraphs: ['Bergantung kepada tempat kediaman dan undang-undang yang terpakai, anda mungkin berhak terhadap perkara berikut:'], list: ['Mengakses salinan data peribadi yang berkaitan dengan anda yang dipegang oleh penerbit laman', 'Meminta pembetulan atau penghapusan data peribadi yang tidak tepat, tidak lengkap atau tidak lagi diperlukan', 'Membantah pemprosesan yang berdasarkan kepentingan sah atau membuat pilihan mengenai persetujuan pemprosesan', 'Mengemukakan aduan kepada Pihak Berkuasa Perlindungan Data Malaysia di bawah Kementerian Komunikasi dan Digital, atau kepada badan penyelia perlindungan data yang berwibawa di Kesatuan Eropah jika berkenaan'] },
-          { heading: 'Perubahan kepada dasar ini', paragraphs: ['Kami boleh mengemas kini Dasar Privasi ini dari semasa ke semasa untuk mencerminkan perubahan teknikal, struktur undang-undang atau penambahan perkhidmatan. Tarikh kemas kini terakhir yang dipaparkan di atas menandakan semakan terbaru.'] }
+          { heading: 'Perubahan kepada dasar ini', paragraphs: ['Kami boleh mengemas kini Dasar Privasi ini dari semasa ke semasa untuk mencerminkan perubahan teknikal, struktur undang-undang atau penambahan perkhidmatan. Tarikh kemas kini terakhir yang dipaparkan di atas menandakan semakan terbaru.'] },
+          { heading: 'Pautan afiliasi Klook', paragraphs: ['Jika anda membuka pautan afiliasi, sistem ubah hala Klook menerima pengecam rujukan dan mungkin memproses alamat IP serta maklumat penyemak imbas dan peranti. Klook mungkin menggunakan kuki atau teknologi serupa untuk mengaitkan klik atau tempahan yang layak dengan laman ini dan mengira komisen. Membaca peta perjalanan tanpa membuka pautan itu tidak mengaktifkan penjejakan afiliasi Klook.', 'Tempahan dan pembayaran dibuat di platform Klook. Panduan ini tidak menerima butiran kad atau pembayaran anda.'], link: { label: 'Dasar Privasi Klook', url: 'https://www.klook.com/ms-MY/policy/' } }
         ]
       },
       terms: {
@@ -345,7 +353,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
       cookies: {
         meta: { title: 'Tetapan Kuki · Panduan Pelawat Pantai Merdeka', description: 'Penjelasan kategori kuki yang digunakan di laman Panduan Pelawat Pantai Merdeka, kuki perlu, pilihan, penganalisis dan pemasaran, serta cara menguruskan persetujuan.' },
         pageTitle: 'Tetapan Kuki',
-        updated: 'Masa kemas kini terakhir: Ogos 2026',
+        updated: 'Masa kemas kini terakhir: Disember 2026',
         intro: 'Laman ini tidak menetapkan kuki pihak pertama atau localStorage. Halaman ini menerangkan kategori perkhidmatan luar dan kawalan privasi penyemak imbas.',
         categories: [
           { name: 'Kuki Perlu', chip: 'Cookie', status: 'Tidak ditetapkan', desc: 'Laman ini tidak menetapkan kuki pihak pertama atau localStorage. Pilihan bahasa menggunakan pautan halaman.', items: [] },
@@ -358,7 +366,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
           { name: 'Kuki Pemasaran', chip: 'Kategori', status: 'Lalai: tidak aktif', desc: 'Kuki iklan bertarget dan penjejakan kempen pemasaran. Tiada kuki pemasaran diletakkan oleh Panduan Pelawat Pantai Merdeka. Sekiranya ditambah kemudian, persetujuan eksplisit akan diperlukan.', items: [
             { name: 'Iklan Peribadi', chip: 'Pemasaran', status: 'Tidak aktif', desc: 'Ditetapkan untuk menandakan tidak sebarang iklan bertarget berdasarkan minat pelawat; kekal tidak aktif pada versi semasa.' }
           ]},
-          { name: 'Kuki Pihak Ketiga', chip: 'Kategori', status: 'Di luar kawalan penerbit', desc: 'Peta benam Google Maps dan sumber pramuat Google Fonts boleh menetapkan kuki pihak ketiga di bawah domain Google LLC untuk tujuan keselamatan, pengesahan sesi dan kustomisasi peta. Kuki ini tidak boleh dilumpuhkan melalui tetapan pihak pertama laman ini.', items: [] }
+          { name: 'Kuki Pihak Ketiga', chip: 'Kategori', status: 'Di luar kawalan penerbit', desc: 'Peta benam Google Maps dan sumber pramuat Google Fonts boleh menetapkan kuki pihak ketiga di bawah domain Google LLC untuk tujuan keselamatan, pengesahan sesi dan kustomisasi peta. Kuki ini tidak boleh dilumpuhkan melalui tetapan pihak pertama laman ini. Jika anda membuka pautan afiliasi Klook, Klook mungkin menggunakan kuki di platformnya untuk merekodkan rujukan dan mengaitkan tempahan yang layak dengan pautan tersebut.', items: [] }
         ],
         management: { title: 'Pengurusan Persetujuan', paragraphs: ['Anda boleh mengubah tetapan kuki pada bila-bila masa dengan menyunting pilihan penyemak imbas anda. Sila rujuk dokumentasi rasmi penyemak imbas pilihan anda untuk langkah memadam atau menyekat kuki. Harap maklum bahawa menyekat kuki perlu boleh menjejaskan sebahagian fungsi laman.', 'Laman ini tidak menyediakan panel persetujuan; gunakan kawalan privasi penyemak imbas untuk kandungan pihak ketiga.'], actions: { save: 'Simpan Keutamaan', reject: 'Tolak Semua' } }
       }
@@ -542,14 +550,15 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
       privacy: {
         meta: { title: 'Privacy Policy · Pantai Merdeka Visitor Guide', description: 'Official privacy policy for the Pantai Merdeka Visitor Guide, Kota Kuala Muda — data collected, usage, third parties and your rights under the Malaysian Personal Data Protection Act 2010 and the EU GDPR.' },
         pageTitle: 'Privacy Policy',
-        updated: 'Last updated: August 2026',
+        updated: 'Last updated: December 2026',
         intro: 'The Pantai Merdeka Visitor Guide, published under an independent coastal visitor-guide initiative for the Kuala Muda shoreline, is committed to protecting the privacy of every visitor. This policy describes the minimum data collected, how it is used, the third parties involved and your rights under the Personal Data Protection Act 2010 (Malaysia) and, where applicable, the General Data Protection Regulation (GDPR) of the European Union.',
         sections: [
           { heading: 'Information we collect', paragraphs: ['We only collect the minimum data necessary for the reliable delivery of content and stable functioning of the site. Under ordinary circumstances this dataset may include the following:'], list: ['Standard access-log data: IP address, browser type, pages requested, referring URL and visit timestamp', 'This static site sets no first-party cookies or localStorage; language selection uses page links', 'This site has no contact form or personal-data submission fields'] },
           { heading: 'How we use your information', paragraphs: ['The data collected is used exclusively for the following purposes, with no first-party targeted advertising pipelines:'], list: ['Improving site content, structure and usability based on aggregated usage patterns', 'Monitoring server stability, identifying errors and optimising static-asset delivery', 'Responding to requests, queries or visitor feedback', 'Complying with the legal obligations incumbent on a Malaysian-based web publisher'] },
           { heading: 'Third-party services', paragraphs: ['The site may include embedded content or external preconditions handled by third parties. Each such service maintains its own independent privacy policy, separate from this one.'], list: ['Google Maps: embedded maps used for Pantai Merdeka location directions; may set third-party cookies under the Google LLC domain', 'Cloudflare platform for performance and asset delivery; access logs handled in accordance with the Cloudflare Privacy Policy', 'No first-party behavioural analytics package (for example, Google Analytics) is enabled by default; should one be activated in a later build, explicit consent will be requested first'] },
           { heading: 'Your rights', paragraphs: ['Depending on your jurisdiction and the applicable law, you may be entitled to the following:'], list: ['Requesting access to a copy of any personal data the site publisher holds relating to you', 'Requesting the correction or erasure of personal data that is inaccurate, incomplete or no longer required', 'Objecting to processing based on legitimate interest, or registering a preference regarding consent-based processing', 'Submitting a complaint to the Malaysian Personal Data Protection Commissioner under the Ministry of Communications and Digital, or to a competent EU supervisory authority where GDPR applies'] },
-          { heading: 'Changes to this policy', paragraphs: ['We may update this Privacy Policy from time to time to reflect technical changes, regulatory updates or the addition of new services. The "Last updated" date shown above denotes the most recent revision.'] }
+          { heading: 'Changes to this policy', paragraphs: ['We may update this Privacy Policy from time to time to reflect technical changes, regulatory updates or the addition of new services. The "Last updated" date shown above denotes the most recent revision.'] },
+          { heading: 'Klook affiliate links', paragraphs: ['If you follow an affiliate link, Klook’s redirect receives referral identifiers and may process your IP address and browser and device information. Klook may use cookies or similar technologies to attribute clicks or qualifying bookings to this site and calculate commission. Reading the travel map without following the link does not activate Klook affiliate tracking.', 'Booking and payment take place on Klook’s platform. This guide does not receive your card or payment details.'], link: { label: 'Klook Privacy Policy', url: 'https://www.klook.com/en-MY/policy/' } }
         ]
       },
       terms: {
@@ -569,7 +578,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
       cookies: {
         meta: { title: 'Cookie Settings · Pantai Merdeka Visitor Guide', description: 'Explanation of cookie categories used on the Pantai Merdeka Visitor Guide — necessary, preference, analytics and marketing cookies, plus consent management.' },
         pageTitle: 'Cookie Settings',
-        updated: 'Last updated: August 2026',
+        updated: 'Last updated: December 2026',
         intro: 'This site sets no first-party cookies or localStorage. This page describes external services and browser privacy controls.',
         categories: [
           { name: 'Necessary Cookies', chip: 'Cookie', status: 'Not set by this site', desc: 'This site sets no first-party cookies or localStorage. Language selection uses page links.', items: [] },
@@ -582,7 +591,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
           { name: 'Marketing Cookies', chip: 'Category', status: 'Default: inactive', desc: 'Targeted advertising cookies and marketing-campaign tracking. No marketing cookies are placed by the Pantai Merdeka Visitor Guide. Should any be added at a later date, explicit opt-in consent will be required first.', items: [
             { name: 'Personalised Advertising', chip: 'Marketing', status: 'Inactive', desc: 'Placeholder indicating that no interest-based advertising is served on this site; remains in inactive state in the current build.' }
           ]},
-          { name: 'Third-party Cookies', chip: 'Category', status: 'Outside publisher control', desc: 'The Google Maps embedded widget and Google Fonts preconnect sources may set third-party cookies under the Google LLC domain for security, session-authentication and map-customisation purposes. These cookies cannot be disabled via the first-party settings controls offered by this site.', items: [] }
+          { name: 'Third-party Cookies', chip: 'Category', status: 'Outside publisher control', desc: 'The Google Maps embedded widget and Google Fonts preconnect sources may set third-party cookies under the Google LLC domain for security, session-authentication and map-customisation purposes. These cookies cannot be disabled via the first-party settings controls offered by this site. If you follow a Klook affiliate link, Klook may use cookies on its platform to record the referral and attribute qualifying bookings.', items: [] }
         ],
         management: { title: 'Consent Management', paragraphs: ['You can change your cookie settings at any time by modifying your browser-level options. Please refer to the official documentation of your chosen browser for step-by-step instructions on how to delete or block cookies. Note that blocking necessary cookies may impair some site functionality.', 'This site has no consent panel; use browser privacy controls for third-party content.'], actions: { save: 'Save Preferences', reject: 'Reject All' } }
       }
@@ -766,14 +775,15 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
       privacy: {
         meta: { title: '隐私政策 · Pantai Merdeka 访客指南', description: '吉打州瓜拉慕达县 Pantai Merdeka 访客指南的官方隐私政策——涵盖收集数据种类、用途、第三方服务及依据《2010 年马来西亚个人数据保护法》与欧盟 GDPR 您所享有的权利。' },
         pageTitle: '隐私政策',
-        updated: '最后更新：2026 年 8 月',
+        updated: '最后更新：2026 年 12 月',
         intro: 'Pantai Merdeka 访客指南由一项独立的吉打沿海访客资讯计划运营，始终致力于保护每位访客的隐私。本政策阐明本项目收集数据的最低范围、使用方式、涉及第三方，以及在《2010 年个人数据保护法》（马来西亚）与适用情形下欧盟《通用数据保护条例》（GDPR）之下，您所享有的各项权利。',
         sections: [
           { heading: '我们收集的信息', paragraphs: ['我们仅收集稳定交付内容与维持网站基本功能所必需的最低限度数据。在常规场景下，数据集可能包含以下类别：'], list: ['标准访问日志：IP 地址、浏览器类型、请求页面、来源 URL 与访问时间戳', '本静态网站不设置第一方 Cookie 或 localStorage；语言通过页面链接选择', '本网站不设联系表单或个人数据提交字段'] },
           { heading: '我们如何使用您的信息', paragraphs: ['收集到的数据仅专用于以下目的，本项目不构建任何第一方定向广告通道：'], list: ['基于聚合使用模式，改进内容、结构与整体可用性', '监测服务稳定性、定位异常并优化静态资源分发', '回应访客的请求、问询与反馈', '履行马来西亚境内网站发布者应承担的法定义务'] },
           { heading: '第三方服务', paragraphs: ['本网站可能嵌入由第三方运营的内容或外部前置资源。每项第三方服务均各自维护独立的隐私政策，与本政策彼此分离。'], list: ['Google 地图（Google Maps）：用于 Pantai Merdeka 坐标与位置导航的嵌入地图；可能在 Google LLC 旗下域名设置第三方 Cookie', 'Cloudflare 发布平台：用于性能与静态资源分发，访问日志按 Cloudflare 隐私政策处理', '默认未启用任何第一方行为分析套件（例如 Google Analytics）；如后续构建中引入，将先取得明确的 opt-in 同意'] },
           { heading: '您的权利', paragraphs: ['根据您的司法辖区与适用法律，您可能有权主张以下权利：'], list: ['请求获取网站发布者持有的、与您相关的个人数据副本', '要求对不准确、不完整或不再必要的个人数据进行更正或删除', '对基于合法利益的处理提出反对，或在基于同意的处理中行使同意偏好', '向马来西亚通讯及数字部下属的个人数据保护专员办公室提出投诉；在 GDPR 适用的情形下，向具有管辖权的欧盟成员国监管机构投诉'] },
-          { heading: '本政策的修订', paragraphs: ['我们可能不时更新本隐私政策，以反映技术变更、监管新规或新增服务。顶部所示「最后更新」日期代表当前最新一次修订。'] }
+          { heading: '本政策的修订', paragraphs: ['我们可能不时更新本隐私政策，以反映技术变更、监管新规或新增服务。顶部所示「最后更新」日期代表当前最新一次修订。'] },
+          { heading: 'Klook 联盟推广链接', paragraphs: ['打开联盟推广链接后，Klook 的跳转服务会接收推广来源标识，也可能处理您的 IP 地址、浏览器及设备信息。Klook 可能使用 Cookie 或类似技术，将点击或符合条件的预订归因到本站，并据此计算佣金。只浏览旅行地图不会触发 Klook 联盟归因。', '预订与付款均在 Klook 平台完成。本站不会收到您的银行卡信息或付款资料。'], link: { label: 'Klook 隐私政策', url: 'https://www.klook.com/zh-CN/policy/' } }
         ]
       },
       terms: {
@@ -793,7 +803,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
       cookies: {
         meta: { title: 'Cookie 设置 · Pantai Merdeka 访客指南', description: 'Pantai Merdeka 访客指南的 Cookie 分类说明——必要、偏好、分析、营销四类及其各自子项，以及偏好管理与默认状态。' },
         pageTitle: 'Cookie 设置',
-        updated: '最后更新：2026 年 8 月',
+        updated: '最后更新：2026 年 12 月',
         intro: '本网站不设置第一方 Cookie 或 localStorage。本页说明外部服务与浏览器隐私设置。',
         categories: [
           { name: '必要 Cookie', chip: 'Cookie', status: '未设置', desc: '本网站不设置第一方 Cookie 或 localStorage。语言通过页面链接选择。', items: [] },
@@ -806,7 +816,7 @@ export const dictionary: Record<LocaleKey, ContentDictionary> = {
           { name: '营销 Cookie', chip: '类别', status: '默认：未激活', desc: '面向定向广告与营销活动衡量的追踪 Cookie。Pantai Merdeka 访客指南不投放营销 Cookie；若未来引入，将首先获得明确的 opt-in 同意。', items: [
             { name: '个性化广告', chip: '营销', status: '未激活', desc: '占位说明当前站点不投放基于兴趣的个性化广告；在当前构建版本中保持未启用。' }
           ]},
-          { name: '第三方 Cookie', chip: '类别', status: '出版方无法直接控制', desc: 'Google 地图嵌入组件与 Google Fonts 预连接资源，可能出于安全、会话认证或地图定制目的，在 Google LLC 域下设置第三方 Cookie。此类 Cookie 无法通过本站提供的第一方设置面板直接禁用。', items: [] }
+          { name: '第三方 Cookie', chip: '类别', status: '出版方无法直接控制', desc: 'Google 地图嵌入组件与 Google Fonts 预连接资源，可能出于安全、会话认证或地图定制目的，在 Google LLC 域下设置第三方 Cookie。此类 Cookie 无法通过本站提供的第一方设置面板直接禁用。 打开 Klook 联盟推广链接后，Klook 可能在其平台上使用 Cookie 记录推广来源，并为符合条件的预订进行归因。', items: [] }
         ],
         management: { title: '同意管理', paragraphs: ['您可随时通过修改浏览器层级的选项来调整 Cookie 设置。具体删除或阻止 Cookie 的操作步骤，请参阅您所用浏览器的官方文档。请注意，阻止必要 Cookie 可能影响部分网站功能。', '本网站不设同意面板；请使用浏览器隐私设置管理第三方内容。'], actions: { save: '保存偏好设置', reject: '拒绝一切' } }
       }

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteFooter from './SiteFooter.astro';
 import type { LocaleKey } from '../i18n/config';
-import { localizePath } from '../i18n/routing';
+import { legalPagePath, localizePath } from '../i18n/routing';
 import { attractions, nearbyPath } from '../data/nearby';
 import { planning } from '../data/nearby-planning';
 import { visitCopy } from '../data/nearby-visit-copy';
@@ -14,6 +14,36 @@ interface Props { locale: LocaleKey }
 const { locale } = Astro.props;
 const c = {ms,en,zh}[locale];
 const home = localizePath('/',locale);
+const busUrl = 'https://affiliate.klook.com/redirect?aid=151327&aff_adid=1723792&k_site=https%3A%2F%2Fwww.klook.com%2Fen-MY%2Factivity%2F208320-sungai-petani-kuala-lumpur-bus-by-aerobus%2F';
+const arrival = {
+  ms: {
+    heading: 'Tiba dari Kuala Lumpur sehari lebih awal',
+    route: 'Jika bermula di Kuala Lumpur, anda boleh memilih bas berhawa dingin Aerobus dari KL Sentral ke Terminal Bas Ekspres Ukir Square, Sungai Petani. Peruntukkan kira-kira 6 hingga 6½ jam sehala, bergantung pada trafik. Atur sendiri perjalanan dari terminal ke penginapan atau ke tempat mula laluan anda.',
+    boarding: 'Tiba sekurang-kurangnya 15 minit sebelum berlepas. Setiap penumpang boleh membawa satu bagasi standard dan satu beg tangan. Bas ini tidak mesra kerusi roda.',
+    scope: 'Tiket berbayar ini hanya meliputi perjalanan bas antara bandar. Masuk ke Pantai Merdeka adalah percuma.',
+    cta: 'Semak tambang bas di Klook',
+    disclosure: 'Pautan afiliasi. Kami mungkin menerima komisen bagi tempahan yang layak. Tempahan dan bayaran dibuat di Klook.',
+    privacy: 'Dasar privasi laman ini'
+  },
+  en: {
+    heading: 'Arriving from Kuala Lumpur the day before',
+    route: 'If you’re starting in Kuala Lumpur, the air-conditioned Aerobus from KL Sentral to Terminal Bas Ekspres Ukir Square in Sungai Petani is an option. Allow about 6 to 6½ hours one way, depending on traffic. Arrange your own onward ride from the bus terminal to your accommodation or route starting point.',
+    boarding: 'Arrive at least 15 minutes before departure. Each passenger can bring one standard bag and one handbag. The coach is not wheelchair accessible.',
+    scope: 'The paid ticket covers the intercity coach only. Entry to Pantai Merdeka is free.',
+    cta: 'Check bus fares on Klook',
+    disclosure: 'Affiliate link. We may earn a commission on eligible bookings. Booking and payment take place on Klook.',
+    privacy: 'Our privacy policy'
+  },
+  zh: {
+    heading: '前一天从吉隆坡抵达双溪大年',
+    route: '从吉隆坡出发，可选乘 Aerobus 空调巴士，从吉隆坡中央车站（KL Sentral）到双溪大年 Ukir Square 长途巴士总站（Terminal Bas Ekspres Ukir Square）。单程预留约 6 至 6.5 小时，视路况而定。抵达后请自行安排前往住宿地点或路线起点的交通。',
+    boarding: '请至少提前 15 分钟到达上车点。每人可携带一件标准行李和一件手提包。车辆不具备轮椅无障碍设施。',
+    scope: '付费车票仅涵盖城际巴士这一程。独立海滩免费开放。',
+    cta: '在 Klook 查询巴士票价',
+    disclosure: '联盟推广链接。符合条件的预订可能为本站带来佣金。预订和付款均在 Klook 完成。',
+    privacy: '本站隐私政策'
+  }
+}[locale];
 const routes = c.routes.map(route => ({
   ...route,
   stops: route.stops.map(stop => {
@@ -106,6 +136,14 @@ const links = [
       </ol>
       <strong>{c.back} · {r.back} {c.minutes}</strong>
     </section>)}
+    <section class="arrival" aria-labelledby="intercity-arrival">
+      <h2 id="intercity-arrival">{arrival.heading}</h2>
+      <p>{arrival.route}</p>
+      <p>{arrival.boarding}</p>
+      <p>{arrival.scope}</p>
+      <a class="arrival-cta" href={busUrl} rel="sponsored" aria-describedby="bus-disclosure">{arrival.cta}</a>
+      <p id="bus-disclosure">{arrival.disclosure} <a href={legalPagePath(locale, 'privacy')}>{arrival.privacy}</a></p>
+    </section>
     <section id="before">
       <h2>{c.tips}</h2>
       <p>{c.weather}</p><p>{c.tide}</p><p>{c.practical}</p>
@@ -136,6 +174,31 @@ const links = [
   figcaption {font-size:.9rem}
   .key {display:block;padding:.65rem;border-left:5px dashed currentColor;margin:.55rem 0;font-weight:800}
   section {border-top:3px solid;padding:1.2rem 0;margin-top:1.5rem}
+  .arrival {
+    background: #edf6f3;
+    border: 1px solid #adcac4;
+    border-radius: .75rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+  .arrival h2 {margin-top: 0}
+  .arrival-cta {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 20rem);
+    min-height: 64px;
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    background: #0c5147;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .arrival-cta:hover {background: #073c35}
+  #bus-disclosure {margin-bottom: 0}
   ol {list-style:decimal;padding-left:1.6rem}
   li,details {padding:.7rem 0;border-bottom:1px solid #c6d3ce;margin-bottom:.6rem}
   summary {cursor:pointer}
