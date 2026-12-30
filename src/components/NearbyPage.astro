@@ -249,6 +249,7 @@ const structuredData = place && content && image && map ? {
       </article>
     )}
     <section class="guide-body guide-directory" aria-label={place ? labels.related : labels.index}>
+      {!place && <p><a href={localizePath('/travel-map/', locale)}>{({ ms: 'Peta lima laluan dari Sungai Petani', en: 'Five routes from Sungai Petani', zh: '双溪大年出发的五线地图' })[locale]}</a></p>}
       {place && <h2>{labels.related}</h2>}
       {place && <p><a href={nearbyPath(locale)}>{labels.index}</a></p>}
       <ul>

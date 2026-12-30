@@ -1,0 +1,164 @@
+{
+  "title": "Pantai Merdeka travel map • 5 routes from Sungai Petani",
+  "desc": "Choose a day trip from Sungai Petani. Compare five routes, driving times and family stops, then check tides before heading to Pantai Merdeka.",
+  "intro": "Pick one loop per day. Head south via Tikam Batu for the beach or north via Merbok for Tanjung Dawai. The two face each other across an estuary, so choose your bank before driving.",
+  "map": "North up • sketch only • numbers follow visit order",
+  "plan": "Round trips by car from Sungai Petani railway station, including breaks. Allow the driving times shown between stops and check traffic on the day.",
+  "drive": "Drive",
+  "stay": "Visit",
+  "back": "Drive back to station",
+  "hours": "hours",
+  "minutes": "min",
+  "index": "Nearby sights",
+  "beach": "Pantai Merdeka",
+  "tips": "Before you go",
+  "faq": "Common questions",
+  "weather": "Thunderstorms are more frequent in April–May and October–November. Start outdoors early. At the first thunder, seek shelter inside a substantial building.",
+  "tide": "Check the tide table date, station and local time. Another port’s times cannot pinpoint high water at the beach. Select Perlis & Kedah for wind and waves and follow local warnings.",
+  "practical": "Check entry rules for your passport. Save insurance details, plans and maps offline. Carry small notes for stalls and ask before relying on cards. Dress modestly at places of worship. In emergencies call 999. Keep a separate passport copy. Check mobile coverage and pack a type G adapter if needed. Look for a service charge before tipping.",
+  "links": "Rail",
+  "sea": "Wind and waves",
+  "season": "Seasons",
+  "water": "Tides",
+  "help": "Emergency",
+  "qa": [
+    [
+      "Do I need my own car?",
+      "Take Komuter Utara to Sungai Petani and arrange a driver for the round trip. Check your train home first."
+    ],
+    [
+      "Is a boat needed?",
+      "All five stay on land. For an optional crossing, check weather and return service with the operator before paying."
+    ],
+    [
+      "Only two hours?",
+      "Stay in town for the clock tower and murals. Keep time for the return to the station."
+    ],
+    [
+      "Is low tide safe for children?",
+      "Low tide alone cannot establish safety. Choose the park or enjoy the view together from dry land."
+    ]
+  ],
+  "routes": [
+    {
+      "color": "#903748",
+      "title": "Heritage",
+      "hours": "4–6",
+      "lead": "For history lovers. Secure a Sungai Batu session first and work backwards to set off. Save the galleries for midday.",
+      "back": "30–50",
+      "stops": [
+        {
+          "slug": "sungai-petani-clock-tower",
+          "drive": "5–15",
+          "note": "Morning on Jalan Ibrahim. Look up at the dial from the pavement."
+        },
+        {
+          "slug": "sungai-batu",
+          "drive": "20–35",
+          "note": "Take a morning slot to spot traces of ironworking from the visitor path."
+        },
+        {
+          "slug": "bujang-valley-museum",
+          "drive": "15–30",
+          "note": "After lunch, compare gallery finds with the temple remains outside."
+        }
+      ]
+    },
+    {
+      "color": "#11674e",
+      "title": "Estuary ecology",
+      "hours": "5–7",
+      "lead": "For nature watchers. Trace the shift from mangroves to foothills and sea. Arrange your ride back from the arcade before leaving town.",
+      "back": "40–65",
+      "stops": [
+        {
+          "slug": "semeling-jetty",
+          "drive": "15–30",
+          "note": "In the morning look for mangrove roots from the public jetty area. Stay ashore."
+        },
+        {
+          "slug": "bujang-valley-museum",
+          "drive": "25–45",
+          "note": "Late morning, follow the course of water at the foot of the hill from museum paths."
+        },
+        {
+          "slug": "tanjung-dawai",
+          "drive": "25–45",
+          "note": "In the afternoon look for estuary produce at the arcade, clear of unloading bays."
+        }
+      ]
+    },
+    {
+      "color": "#105893",
+      "title": "Coast",
+      "hours": "4–6",
+      "lead": "For photographers. Confirm gallery access first. If storms threaten, extend the indoor visit and drop the beach.",
+      "back": "35–60",
+      "stops": [
+        {
+          "slug": "pasar-bisik-petai",
+          "drive": "15–30",
+          "note": "Visit during morning trading and ask before photographing a petai sale."
+        },
+        {
+          "slug": "tsunami-gallery",
+          "drive": "15–30",
+          "note": "Late morning, give the residents’ accounts a quiet reading at the memorial."
+        },
+        {
+          "slug": "",
+          "drive": "15–30",
+          "note": "After lunch look across the estuary from dry land before dusk. Check parking charges at the entrance."
+        }
+      ]
+    },
+    {
+      "color": "#743e89",
+      "title": "Family",
+      "hours": "3–5",
+      "lead": "For young children. Check farm visits and child rates before setting out. Finish at the park if little legs tire.",
+      "back": "20–35",
+      "stops": [
+        {
+          "slug": "laman-seni",
+          "drive": "5–15",
+          "note": "In the morning have children find one colour in two murals."
+        },
+        {
+          "slug": "jubli-perak-park",
+          "drive": "10–20",
+          "note": "Before the heat builds, walk one short loop and pause for water."
+        },
+        {
+          "slug": "laman-fig-suhanis",
+          "drive": "15–30",
+          "note": "Aim for a late morning appointment. Ask whether picking is available."
+        }
+      ]
+    },
+    {
+      "color": "#954900",
+      "title": "Rural Yan",
+      "hours": "6–8",
+      "lead": "For local food enthusiasts. Call the mango centre first. Pack lunch if the nipa farm is not serving meals.",
+      "back": "60–90",
+      "stops": [
+        {
+          "slug": "kampung-acheh",
+          "drive": "50–80",
+          "note": "Study roof shapes from the public road in the morning. Keep out of private yards."
+        },
+        {
+          "slug": "ladang-nipah",
+          "drive": "20–40",
+          "note": "At noon ask how palm sap is collected and check the day’s menu."
+        },
+        {
+          "slug": "pusat-mempelam",
+          "drive": "20–40",
+          "note": "Early afternoon, compare varieties if the display is open. Fruit sales depend on the season."
+        }
+      ]
+    }
+  ]
+}

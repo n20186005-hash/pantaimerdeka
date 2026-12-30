@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from './SiteFooter.astro';
+import type { LocaleKey } from '../i18n/config';
+import { localizePath } from '../i18n/routing';
+import { attractions, nearbyPath } from '../data/nearby';
+import { planning } from '../data/nearby-planning';
+import { visitCopy } from '../data/nearby-visit-copy';
+import ms from '../data/travel-map-ms.json';
+import en from '../data/travel-map-en.json';
+import zh from '../data/travel-map-zh.json';
+
+interface Props { locale: LocaleKey }
+const { locale } = Astro.props;
+const c = {ms,en,zh}[locale];
+const home = localizePath('/',locale);
+const routes = c.routes.map(route => ({
+  ...route,
+  stops: route.stops.map(stop => {
+    const place = attractions.find(item => item.slug === stop.slug);
+    if (stop.slug && !place) throw new Error(stop.slug);
+    const visit = planning[stop.slug];
+    return {
+      ...stop, name: place?.text[locale].name ?? c.beach,
+      href: place ? nearbyPath(locale,place.slug) : home,
+      stay: visit?.duration ?? '45–75',
+      fee: visit ? (place?.price?.[locale] ?? visitCopy[locale].fees[visit.fee === 'boat' ? 'public' : visit.fee]) : ''
+    };
+  })
+}));
+const lines = [
+  [[279,345],[252,246],[168,214]],
+  [[209,303],[146,234],[74,303]],
+  [[267,439],[153,471],[78,374]],
+  [[317,344],[308,297],[253,287]],
+  [[122,155],[169,99],[210,44]]
+];
+const links = [
+  [c.links,'https://www.ktmb.com.my/komuter-utara/'],
+  [c.water,'https://www.marine.gov.my/pautan-pantas/jadual-air-pasang-surut/'],
+  [c.sea,'https://ezymet2.met.gov.my/iwv/forecast/coastal-waters?lang=ms'],
+  [c.season,'https://www.met.gov.my/en/pendidikan/fenomena-cuaca/'],
+  [c.help,'https://www.malaysia.gov.my/my/topics/talian-kecemasan-mers-999']
+];
+---
+<BaseLayout locale={locale} title={c.title} description={c.desc}>
+  <main id="kandungan">
+    <nav>
+      <a href={home}>Pantai Merdeka</a>
+      <a href={nearbyPath(locale)}>{c.index}</a>
+      {(['ms','en','zh'] as const).map(key => <a href={localizePath('/travel-map/',key)} aria-current={key === locale ? 'page' : undefined} lang={key}>{key === 'zh' ? '中文' : key.toUpperCase()}</a>)}
+    </nav>
+    <h1>{c.title}</h1>
+    <p>{c.intro}</p>
+    <div class="spread">
+      <figure>
+        <div class="map-scroll" role="region" tabindex="0" aria-label={c.title} aria-describedby="map-hint">
+          <svg viewBox="0 0 370 516" role="img" aria-label={c.map}>
+            <title>{c.title}</title>
+            <rect width="370" height="516" rx="18" fill="#f7eed9"/>
+            <path fill="#b7dedb" d="M0 0H130Q92 65 99 101T69 194L77 243 48 316Q121 337 205 299Q149 345 64 349L50 382 111 471 106 516H0Z"/>
+            <path d="M300 52V18l-6 13 6-6 6 6-6-13" stroke="#173d40" fill="none"/>
+            <g fill="#173d40" font-size="13" font-weight="700">
+              <text x="294" y="68">N</text>
+              <text x="114" y="132">Yan</text>
+              <text x="144" y="197">Merbok</text>
+              <text x="29" y="278">Tanjung Dawai</text>
+              <text x="24" y="403">Pantai Merdeka</text>
+              <text x="231" y="378">Sungai Petani</text>
+              <text x="227" y="468">Tikam Batu</text>
+              <text x="100" y="500">Kota Kuala Muda</text>
+            </g>
+            {routes.map((r,i) => <g>
+              <polyline points={lines[i].map(p => p.join(',')).join(' ')} fill="none" stroke={r.color} stroke-width="4" stroke-dasharray="7 5"/>
+              {lines[i].map(([x,y],k) => <g>
+                <title>{r.title} · {r.stops[k].name}</title>
+                <circle cx={x} cy={y} r="13" fill={r.color} stroke="white" stroke-width="2"/>
+                <text x={x} y={y+5} fill="white" text-anchor="middle" font-size="14" font-weight="800">{k+1}</text>
+              </g>)}
+            </g>)}
+          </svg>
+        </div>
+        <figcaption>{c.map}
+          <span id="map-hint">{({
+            ms: 'Jika peta terpotong, leret atau fokus pada peta dan gunakan kekunci anak panah kiri dan kanan.',
+            en: 'If the map is wider than the screen, swipe or focus the map and use the left and right arrow keys.',
+            zh: '地图显示不全时，可左右滑动，或按 Tab 聚焦地图后用左右方向键滚动。'
+          })[locale]}</span>
+        </figcaption>
+      </figure>
+      <div>
+        <p>{c.plan}</p>
+        {routes.map((r,i) => <a class="key" style={{color:r.color}} href={'#r'+i}>{i+1} · {r.title} — {r.hours} {c.hours}</a>)}
+        <p><a href="#before">{c.tips}</a> · <a href="#faq">{c.faq}</a></p>
+      </div>
+    </div>
+    {routes.map((r,i) => <section id={'r'+i} style={{borderColor:r.color}}>
+      <h2 style={{color:r.color}}>{i+1} · {r.title} — {r.hours} {c.hours}</h2>
+      <p>{r.lead}</p>
+      <ol>
+        {r.stops.map(s => <li>
+          <strong><a href={s.href}>{s.name}</a></strong>
+          <div>{c.drive} {s.drive} {c.minutes} · {c.stay} {s.stay} {c.minutes}</div>
+          <p>{s.note} {s.fee}</p>
+        </li>)}
+      </ol>
+      <strong>{c.back} · {r.back} {c.minutes}</strong>
+    </section>)}
+    <section id="before">
+      <h2>{c.tips}</h2>
+      <p>{c.weather}</p><p>{c.tide}</p><p>{c.practical}</p>
+      <nav>{links.map(([label,url]) => <a href={url}>{label}</a>)}</nav>
+    </section>
+    <section id="faq"><h2>{c.faq}</h2>
+      {c.qa.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
+  </main>
+  <SiteFooter {locale} />
+</BaseLayout>
+<style>
+  main { width:min(90%,54rem); margin:auto; padding:2rem 0; line-height:1.7; overflow-wrap:anywhere; color:#173d40 }
+  nav {display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+  a {text-decoration:underline;text-underline-offset:.22em}
+  [aria-current],summary {font-weight:800}
+  :focus-visible {outline:3px solid #a14216;outline-offset:4px}
+  h1,h2 {font-family:var(--display);line-height:1.15;margin:1rem 0}
+  h1 {font-size:clamp(2rem,5vw,3.6rem)}
+  h2 {font-size:clamp(1.55rem,4vw,2.3rem)}
+  p {margin:.7rem 0}
+  .spread {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:center;gap:1.5rem;margin:2rem 0}
+  figure {margin:0;min-width:0;container-type:inline-size}
+  .map-scroll {width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .map-scroll svg {display:block;width:100%;min-width:400px;height:auto}
+  #map-hint {display:block}
+  @container (min-width:400px) { #map-hint {display:none} }
+  figcaption {font-size:.9rem}
+  .key {display:block;padding:.65rem;border-left:5px dashed currentColor;margin:.55rem 0;font-weight:800}
+  section {border-top:3px solid;padding:1.2rem 0;margin-top:1.5rem}
+  ol {list-style:decimal;padding-left:1.6rem}
+  li,details {padding:.7rem 0;border-bottom:1px solid #c6d3ce;margin-bottom:.6rem}
+  summary {cursor:pointer}
+</style>

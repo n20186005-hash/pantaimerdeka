@@ -1,0 +1,164 @@
+{
+  "title": "Pantai Merdeka dan Kedah • 5 laluan dari Sungai Petani",
+  "desc": "Pilih satu daripada lima laluan dari Sungai Petani. Bandingkan masa memandu, hentian keluarga dan keadaan laut sebelum ke Pantai Merdeka.",
+  "intro": "Pilih satu laluan sehari. Ke pantai melalui Tikam Batu di selatan atau ke Tanjung Dawai melalui Merbok di utara? Walaupun saling berhadapan, kedua-duanya dipisahkan muara.",
+  "map": "Utara di atas • lakaran tanpa skala • nombor ikut urutan",
+  "plan": "Dari stesen KTM Sungai Petani dan kembali dengan kereta. Anggaran termasuk rehat. Masa antara hentian ialah peruntukan memandu, semak trafik pada hari lawatan.",
+  "drive": "Pandu",
+  "stay": "Lawatan",
+  "back": "Pandu balik ke stesen",
+  "hours": "jam",
+  "minutes": "minit",
+  "index": "Tempat sekitar",
+  "beach": "Pantai Merdeka",
+  "tips": "Sebelum bertolak",
+  "faq": "Soalan lazim",
+  "weather": "Ribut petir lebih kerap pada April–Mei dan Oktober–November. Mulakan di luar pada pagi hari. Apabila guruh kedengaran, berlindung di bangunan kukuh.",
+  "tide": "Semak tarikh, stesen dan waktu tempatan dalam jadual air. Jangan guna waktu pelabuhan lain sebagai waktu tepat di pantai. Pilih Perlis & Kedah untuk angin dan ombak, kemudian ikut amaran di lokasi.",
+  "practical": "Semak syarat masuk mengikut pasport. Simpan salinan insurans, jadual dan peta luar talian. Bawa wang kecil untuk gerai dan tanya dahulu tentang kad. Berpakaian sopan di tempat ibadat. Kecemasan 999. Simpan salinan pasport berasingan. Semak liputan data dan bawa penyesuai jenis G jika perlu. Lihat caj perkhidmatan sebelum memberi tip.",
+  "links": "Kereta api",
+  "sea": "Angin dan ombak",
+  "season": "Musim",
+  "water": "Pasang surut",
+  "help": "Kecemasan",
+  "qa": [
+    [
+      "Perlu kereta sendiri?",
+      "Naik Komuter Utara ke Sungai Petani dan tempah pemandu untuk perjalanan pergi balik. Semak tren pulang dahulu."
+    ],
+    [
+      "Perlu naik bot?",
+      "Semua laluan melalui darat. Jika mahu menyeberang, tanya pengendali tentang cuaca dan perjalanan balik sebelum membayar."
+    ],
+    [
+      "Ada dua jam sahaja?",
+      "Kekal di bandar untuk menara jam dan mural. Simpan masa untuk kembali ke stesen."
+    ],
+    [
+      "Air surut sesuai untuk anak bermain?",
+      "Air surut bukan jaminan keselamatan. Pilih taman atau nikmati pemandangan dari darat bersama anak."
+    ]
+  ],
+  "routes": [
+    {
+      "color": "#903748",
+      "title": "Warisan",
+      "hours": "4–6",
+      "lead": "Untuk peminat sejarah. Tempah sesi Sungai Batu dahulu dan undur waktu mula dari situ. Simpan galeri untuk tengah hari.",
+      "back": "30–50",
+      "stops": [
+        {
+          "slug": "sungai-petani-clock-tower",
+          "drive": "5–15",
+          "note": "Pagi di Jalan Ibrahim, cari muka jam dari kaki lima."
+        },
+        {
+          "slug": "sungai-batu",
+          "drive": "20–35",
+          "note": "Ikut sesi pagi untuk melihat kesan industri besi dari laluan pelawat."
+        },
+        {
+          "slug": "bujang-valley-museum",
+          "drive": "15–30",
+          "note": "Selepas makan, bandingkan artifak dengan tapak candi di luar."
+        }
+      ]
+    },
+    {
+      "color": "#11674e",
+      "title": "Ekologi muara",
+      "hours": "5–7",
+      "lead": "Untuk pemerhati alam. Ikuti perubahan dari bakau ke kaki bukit dan laut. Atur kereta balik dari arked sebelum bertolak.",
+      "back": "40–65",
+      "stops": [
+        {
+          "slug": "semeling-jetty",
+          "drive": "15–30",
+          "note": "Pagi, lihat akar bakau dari kawasan awam jeti. Bot tidak diperlukan."
+        },
+        {
+          "slug": "bujang-valley-museum",
+          "drive": "25–45",
+          "note": "Lewat pagi, perhatikan aliran air di kaki bukit dari laluan muzium."
+        },
+        {
+          "slug": "tanjung-dawai",
+          "drive": "25–45",
+          "note": "Petang, lihat hasil muara di arked tanpa menghalang pemunggahan."
+        }
+      ]
+    },
+    {
+      "color": "#105893",
+      "title": "Pesisir",
+      "hours": "4–6",
+      "lead": "Untuk peminat fotografi. Semak sesi galeri dahulu. Jika ribut diramal, lanjutkan lawatan dalam bangunan dan tinggalkan pantai.",
+      "back": "35–60",
+      "stops": [
+        {
+          "slug": "pasar-bisik-petai",
+          "drive": "15–30",
+          "note": "Pagi ketika gerai dibuka, minta izin sebelum merakam jual beli petai."
+        },
+        {
+          "slug": "tsunami-gallery",
+          "drive": "15–30",
+          "note": "Lewat pagi, baca kisah penduduk dengan tenang di ruang peringatan."
+        },
+        {
+          "slug": "",
+          "drive": "15–30",
+          "note": "Selepas makan, lihat seberang muara dari darat sebelum gelap. Semak caj parkir di pintu masuk."
+        }
+      ]
+    },
+    {
+      "color": "#743e89",
+      "title": "Keluarga",
+      "hours": "3–5",
+      "lead": "Untuk anak kecil. Sahkan lawatan ladang dan harga kanak-kanak sebelum keluar. Jika anak letih, tamatkan di taman.",
+      "back": "20–35",
+      "stops": [
+        {
+          "slug": "laman-seni",
+          "drive": "5–15",
+          "note": "Pagi, ajak anak mencari warna yang sama pada dua mural."
+        },
+        {
+          "slug": "jubli-perak-park",
+          "drive": "10–20",
+          "note": "Sebelum panas, pilih satu pusingan pendek dan rehat minum."
+        },
+        {
+          "slug": "laman-fig-suhanis",
+          "drive": "15–30",
+          "note": "Ikut janji temu lewat pagi. Tanya dahulu sama ada buah boleh dipetik."
+        }
+      ]
+    },
+    {
+      "color": "#954900",
+      "title": "Desa Yan",
+      "hours": "6–8",
+      "lead": "Untuk penggemar makanan tempatan. Telefon pusat mempelam dahulu. Bawa bekal jika ladang tidak menyediakan makan tengah hari.",
+      "back": "60–90",
+      "stops": [
+        {
+          "slug": "kampung-acheh",
+          "drive": "50–80",
+          "note": "Pagi, perhatikan bentuk bumbung dari jalan awam tanpa memasuki halaman."
+        },
+        {
+          "slug": "ladang-nipah",
+          "drive": "20–40",
+          "note": "Tengah hari, tanya cara nira dikumpul dan semak menu hari itu."
+        },
+        {
+          "slug": "pusat-mempelam",
+          "drive": "20–40",
+          "note": "Awal petang, bandingkan varieti jika pameran dibuka. Jualan buah ikut musim."
+        }
+      ]
+    }
+  ]
+}
